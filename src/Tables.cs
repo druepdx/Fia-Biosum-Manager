@@ -404,22 +404,22 @@ namespace FIA_Biosum_Manager
                     "chip_wt_gt DOUBLE," +
                     "chip_wt_bdt DOUBLE," +
                     "chip_val_dpa DOUBLE," +
-                    "merch_vol_cf DOUBLE," +
+                    "merch_wood_vol_cf DOUBLE," +
                     "merch_wt_gt DOUBLE," +
-                    "merch_wt_bdt DOUBLE," +
-                    "merch_val_dpa DOUBLE," +
-                    "wood4_vol_cf DOUBLE," +
+                    "merch_wood_wt_bdt DOUBLE," +
+                    "merch_wood_val_dpa DOUBLE," +
+                    "wood4_wood_vol_cf DOUBLE," +
                     "wood4_wt_gt DOUBLE," +
-                    "wood4_wt_bdt DOUBLE," +
-                    "wood4_val_dpa DOUBLE," +
-                    "wood5_vol_cf DOUBLE," +
+                    "wood4_wood_wt_bdt DOUBLE," +
+                    "wood4_wood_val_dpa DOUBLE," +
+                    "wood5_wood_vol_cf DOUBLE," +
                     "wood5_wt_gt DOUBLE," +
-                    "wood5_wt_bdt DOUBLE," +
-                    "wood5_val_dpa DOUBLE," +
-                    "wood6_vol_cf DOUBLE," +
+                    "wood5_wood_wt_bdt DOUBLE," +
+                    "wood5_wood_val_dpa DOUBLE," +
+                    "wood6_wood_vol_cf DOUBLE," +
                     "wood6_wt_gt DOUBLE," +
-                    "wood6_wt_bdt DOUBLE," +
-                    "wood6_val_dpa DOUBLE," +
+                    "wood6_wood_wt_bdt DOUBLE," +
+                    "wood6_wood_val_dpa DOUBLE," +
                     "place_holder CHAR(1) DEFAULT 'N'," +
                     "PRIMARY KEY (biosum_cond_id,rxpackage,rx,rxcycle))";
             }
@@ -439,25 +439,25 @@ namespace FIA_Biosum_Manager
                     "rx CHAR(3)," +
                     "rxcycle CHAR(1)," +
                     "chip_vol_cf DOUBLE," +
-                    "merch_vol_cf DOUBLE," +
-                    "wood4_vol_cf DOUBLE," +
-                    "wood5_vol_cf DOUBLE," +
-                    "wood6_vol_cf DOUBLE," +
+                    "merch_wood_vol_cf DOUBLE," +
+                    "wood4_wood_vol_cf DOUBLE," +
+                    "wood5_wood_vol_cf DOUBLE," +
+                    "wood6_wood_vol_cf DOUBLE," +
                     "chip_wt_gt DOUBLE," +
                     "merch_wt_gt DOUBLE," +
                     "wood4_wt_gt DOUBLE," +
                     "wood5_wt_gt DOUBLE," +
                     "wood6_wt_gt DOUBLE," +
                     "chip_wt_bdt DOUBLE," +
-                    "merch_wt_bdt DOUBLE," +
-                    "wood4_wt_bdt DOUBLE," +
-                    "wood5_wt_bdt DOUBLE," +
-                    "wood6_wt_bdt DOUBLE," +
+                    "merch_wood_wt_bdt DOUBLE," +
+                    "wood4_wood_wt_bdt DOUBLE," +
+                    "wood5_wood_wt_bdt DOUBLE," +
+                    "wood6_wood_wt_bdt DOUBLE," +
                     "chip_val_dpa DOUBLE," +
-                    "merch_val_dpa DOUBLE," +
-                    "wood4_val_dpa DOUBLE," +
-                    "wood5_val_dpa DOUBLE," +
-                    "wood6_val_dpa DOUBLE," +
+                    "merch_wood_val_dpa DOUBLE," +
+                    "wood4_wood_val_dpa DOUBLE," +
+                    "wood5_wood_val_dpa DOUBLE," +
+                    "wood6_wood_val_dpa DOUBLE," +
                     "harvest_onsite_cost_dpa DOUBLE," +
                     "chip_haul_cost_dpa DOUBLE," +
                     "merch_haul_cost_dpa DOUBLE," +
@@ -494,25 +494,25 @@ namespace FIA_Biosum_Manager
                     "biosum_cond_id CHAR(25)," +
                     "rxpackage CHAR(3)," +
                     "chip_vol_cf DOUBLE," +
-                    "merch_vol_cf DOUBLE," +
-                    "wood4_vol_cf DOUBLE," +
-                    "wood5_vol_cf DOUBLE," +
-                    "wood6_vol_cf DOUBLE," +
+                    "merch_wood_vol_cf DOUBLE," +
+                    "wood4_wood_vol_cf DOUBLE," +
+                    "wood5_wood_vol_cf DOUBLE," +
+                    "wood6_wood_vol_cf DOUBLE," +
                     "chip_wt_gt DOUBLE," +
                     "merch_wt_gt DOUBLE," +
                     "wood4_wt_gt DOUBLE," +
                     "wood5_wt_gt DOUBLE," +
                     "wood6_wt_gt DOUBLE," +
                     "chip_wt_bdt DOUBLE," +
-                    "merch_wt_bdt DOUBLE," +
-                    "wood4_wt_bdt DOUBLE," +
-                    "wood5_wt_bdt DOUBLE," +
-                    "wood6_wt_bdt DOUBLE," +
+                    "merch_wood_wt_bdt DOUBLE," +
+                    "wood4_wood_wt_bdt DOUBLE," +
+                    "wood5_wood_wt_bdt DOUBLE," +
+                    "wood6_wood_wt_bdt DOUBLE," +
                     "chip_val_dpa DOUBLE," +
-                    "merch_val_dpa DOUBLE," +
-                    "wood4_val_dpa DOUBLE," +
-                    "wood5_val_dpa DOUBLE," +
-                    "wood6_val_dpa DOUBLE," +
+                    "merch_wood_val_dpa DOUBLE," +
+                    "wood4_wood_val_dpa DOUBLE," +
+                    "wood5_wood_val_dpa DOUBLE," +
+                    "wood6_wood_val_dpa DOUBLE," +
                     "harvest_onsite_cost_dpa DOUBLE," +
                     "chip_haul_cost_dpa DOUBLE," +
                     "merch_haul_cost_dpa DOUBLE," +
@@ -639,28 +639,40 @@ namespace FIA_Biosum_Manager
                     "rxcycle CHAR(1)," +
                     "species_group INTEGER," +
                     "diam_group INTEGER," +
-                    "merch_vol_cf DOUBLE," +
-                    "merch_wt_gt DOUBLE," +
-                    "merch_wt_bdt DOUBLE," +
-                    "merch_val_dpa DOUBLE," +
+                    "merch_wood_vol_cf DOUBLE," +
+                    "merch_bark_vol_cf DOUBLE," +
+                    "merch_wood_wt_gt DOUBLE," +
+                    "merch_bark_wt_gt DOUBLE," +
+                    "merch_wood_wt_bdt DOUBLE," +
+                    "merch_bark_wt_bdt DOUBLE," +
+                    "merch_wood_val_dpa DOUBLE," +
                     "chip_vol_cf DOUBLE," +
                     "chip_wt_gt DOUBLE," +
                     "chip_wt_bdt DOUBLE," +
                     "chip_val_dpa DOUBLE," +
                     "stand_residue_wt_gt DOUBLE," +
                     "stand_residue_wt_bdt DOUBLE," +
-                    "wood4_vol_cf DOUBLE," +
-                    "wood4_wt_gt DOUBLE," +
-                    "wood4_wt_bdt DOUBLE," +
-                    "wood4_val_dpa DOUBLE," +
-                    "wood5_vol_cf DOUBLE," +
-                    "wood5_wt_gt DOUBLE," +
-                    "wood5_wt_bdt DOUBLE," +
-                    "wood5_val_dpa DOUBLE," +
-                    "wood6_vol_cf DOUBLE," +
-                    "wood6_wt_gt DOUBLE," +
-                    "wood6_wt_bdt DOUBLE," +
-                    "wood6_val_dpa DOUBLE," +
+                    "wood4_wood_vol_cf DOUBLE," +
+                    "wood4_bark_vol_cf DOUBLE," +
+                    "wood4_wood_wt_gt DOUBLE," +
+                    "wood4_bark_wt_gt DOUBLE," +
+                    "wood4_wood_wt_bdt DOUBLE," +
+                    "wood4_bark_wt_bdt DOUBLE," +
+                    "wood4_wood_val_dpa DOUBLE," +
+                    "wood5_wood_vol_cf DOUBLE," +
+                    "wood5_bark_vol_cf DOUBLE," +
+                    "wood5_wood_wt_gt DOUBLE," +
+                    "wood5_bark_wt_gt DOUBLE," +
+                    "wood5_wood_wt_bdt DOUBLE," +
+                    "wood5_bark_wt_bdt DOUBLE," +
+                    "wood5_wood_val_dpa DOUBLE," +
+                    "wood6_wood_vol_cf DOUBLE," +
+                    "wood6_bark_vol_cf DOUBLE," +
+                    "wood6_wood_wt_gt DOUBLE," +
+                    "wood6_bark_wt_gt DOUBLE," +
+                    "wood6_wood_wt_bdt DOUBLE," +
+                    "wood6_bark_wt_bdt DOUBLE," +
+                    "wood6_wood_val_dpa DOUBLE," +
                     "adj_YN CHAR(1))";
             }
             //

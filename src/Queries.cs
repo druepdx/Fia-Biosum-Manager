@@ -3991,18 +3991,26 @@ namespace FIA_Biosum_Manager
             public static string ZeroEconFieldsFromUseFlag(string p_strEconByRxCycleWorkTable, string p_strWoodType, string p_strUseFlag)
             {
                 string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
-                                SET {p_strWoodType}_vol_cf = 0, {p_strWoodType}_wt_gt = 0, {p_strWoodType}_wt_bdt = 0, 
-                                {p_strWoodType}_val_dpa = 0, {p_strWoodType}_haul_cost_dpa = 0, {p_strWoodType}_hcr_dpa = 0 
+                                SET {p_strWoodType}_wood_vol_cf = 0, {p_strWoodType}_wt_gt = 0, {p_strWoodType}_wood_wt_bdt = 0, 
+                                {p_strWoodType}_wood_val_dpa = 0, {p_strWoodType}_haul_cost_dpa = 0, {p_strWoodType}_hcr_dpa = 0 
                                 WHERE use{p_strWoodType} = '{p_strUseFlag}'";
                 return strSql;
             }
 
+            public static string ZeroChipEconFieldsFromResidueFlag(string p_strEconByRxCycleWorkTable)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
+                                SET chip_vol_cf = 0, chip_wt_gt = 0, chip_wt_bdt = 0,
+                                chip_val_dpa = 0, chip_haul_cost_dpa = 0, chip_hcr_dpa = 0 
+                                WHERE usechip = 'R'";
+                return strSql;
+            }
             public static string UpdateChipFieldsFromHogFuelFlag(string p_strEconByRxCycleWorkTable, 
                 string p_strWoodType, string p_strChipValue)
             {
                 string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
-                                SET chip_vol_cf = chip_vol_cf + {p_strWoodType}_vol_cf, chip_wt_gt = chip_wt_gt + {p_strWoodType}_wt_gt, 
-                                chip_wt_bdt = chip_wt_bdt + {p_strWoodType}_wt_bdt, 
+                                SET chip_vol_cf = chip_vol_cf + {p_strWoodType}_wood_vol_cf, chip_wt_gt = chip_wt_gt + {p_strWoodType}_wt_gt, 
+                                chip_wt_bdt = chip_wt_bdt + {p_strWoodType}_wood_wt_bdt, 
                                 chip_val_dpa = chip_val_dpa + ({p_strChipValue} * {p_strWoodType}_wt_gt) 
                                 WHERE use{p_strWoodType} = 'H'";
                 return strSql;
@@ -4110,11 +4118,22 @@ namespace FIA_Biosum_Manager
                 string p_strWoodType, string p_strEconByRxCycleWorkTable)
             {
                 string strSql = $@"UPDATE {p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable} AS t
-                                SET stand_residue_wt_gt = stand_residue_wt_gt + t.{p_strWoodType}_wt_gt, 
-                                stand_residue_wt_bdt = stand_residue_wt_bdt + t.{p_strWoodType}_wt_bdt 
+                                SET stand_residue_wt_gt = stand_residue_wt_gt + t.{p_strWoodType}_wood_wt_gt + t.{p_strWoodType}_bark_wt_gt, 
+                                stand_residue_wt_bdt = stand_residue_wt_bdt + t.{p_strWoodType}_wood_wt_bdt + t.{p_strWoodType}_bark_wt_gt 
                                 FROM {p_strEconByRxCycleWorkTable} AS e WHERE t.biosum_cond_id = e.biosum_cond_id 
                                 AND t.rx = e.rx AND t.rxcycle = e.rxcycle AND e.use{p_strWoodType} = 'R'
-                                AND t.{p_strWoodType}_vol_cf != 0";
+                                AND t.{p_strWoodType}_wood_vol_cf != 0";
+                return strSql;
+            }
+            public static string AdjustTreeVolValChipFromResidueFlag(string p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable,
+                string p_strEconByRxCycleWorkTable)
+            {
+                string strSql = $@"UPDATE {p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable} AS t 
+                                SET stand_residue_wt_gt = stand_residue_wt_gt + t.chip_wt_gt, 
+                                stand_residue_wt_bdt = stand_residue_wt_bdt + t.chip_wt_bdt 
+                                FROM {p_strEconByRxCycleWorkTable} AS e WHERE t.biosum_cond_id = e.biosum_cond_id
+                                AND t.rx = e.rx AND t.rxcycle = e.rxcycle AND e.usechip = 'R' 
+                                AND t.chip_vol_cf != 0";
                 return strSql;
             }
 
@@ -4122,13 +4141,13 @@ namespace FIA_Biosum_Manager
                 string p_strWoodType, string p_strChipValue, string p_strEconByRxCycleWorkTable)
             {
                 string strSql = $@"UPDATE {p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable} AS t 
-                                SET chip_vol_cf = t.chip_vol_cf + t.{p_strWoodType}_vol_cf, 
-                                chip_wt_gt = t.chip_wt_gt + t.{p_strWoodType}_wt_gt, 
-                                chip_wt_bdt = t.chip_wt_bdt + t.{p_strWoodType}_wt_bdt, 
-                                chip_val_dpa = t.chip_val_dpa + ({p_strChipValue} * t.{p_strWoodType}_wt_gt) 
+                                SET chip_vol_cf = t.chip_vol_cf + t.{p_strWoodType}_wood_vol_cf + t.{p_strWoodType}_bark_vol_cf, 
+                                chip_wt_gt = t.chip_wt_gt + t.{p_strWoodType}_wood_wt_gt + t.{p_strWoodType}_bark_wt_gt, 
+                                chip_wt_bdt = t.chip_wt_bdt + t.{p_strWoodType}_wood_wt_bdt + t.{p_strWoodType}_bark_wt_bdt, 
+                                chip_val_dpa = t.chip_val_dpa + ({p_strChipValue} * (t.{p_strWoodType}_wood_wt_gt + t.{p_strWoodType}_bark_wt_gt)) 
                                 FROM {p_strEconByRxCycleWorkTable} AS e WHERE t.biosum_cond_id = e.biosum_cond_id 
                                 AND t.rx = e.rx AND t.rxcycle = e.rxcycle AND e.use{p_strWoodType} = 'H' 
-                                AND t.{p_strWoodType}_vol_cf != 0";
+                                AND t.{p_strWoodType}_wood_vol_cf != 0";
                 return strSql;
             }
 
@@ -4136,12 +4155,25 @@ namespace FIA_Biosum_Manager
                 string p_strWoodType, string p_strEconByRxCycleWorkTable, string p_strUseFlag)
             {
                 string strSql = $@"UPDATE {p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable} AS t 
-                                SET {p_strWoodType}_vol_cf = 0, {p_strWoodType}_wt_gt = 0, 
-                                {p_strWoodType}_wt_bdt = 0, {p_strWoodType}_val_dpa = 0, 
+                                SET {p_strWoodType}_wood_vol_cf = 0, {p_strWoodType}_bark_vol_cf = 0, 
+                                {p_strWoodType}_wood_wt_gt = 0, {p_strWoodType}_bark_wt_gt = 0,
+                                {p_strWoodType}_wood_wt_bdt = 0, {p_strWoodType}_bark_wt_bdt = 0, 
+                                {p_strWoodType}_wood_val_dpa = 0, 
                                 adj_YN = 'Y' FROM {p_strEconByRxCycleWorkTable} AS e 
                                 WHERE t.biosum_cond_id = e.biosum_cond_id AND t.rx = e.rx AND 
                                 t.rxcycle = e.rxcycle AND e.use{p_strWoodType} = '{p_strUseFlag}' 
-                                AND t.{p_strWoodType}_vol_cf != 0";
+                                AND t.{p_strWoodType}_wood_vol_cf != 0";
+                return strSql;
+            }
+
+            public static string ZeroTreeVolValChipFromResidueFlag(string p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable,
+                string p_strEconByRxCycleWorkTable)
+            {
+                string strSql = $@"UPDATE {p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable} AS t 
+                                SET chip_vol_cf = 0, chip_wt_gt = 0, chip_wt_bdt = 0, chip_val_dpa = 0,
+                                adj_YN = 'Y' FROM {p_strEconByRxCycleWorkTable} AS e 
+                                WHERE t.biosum_cond_id = e.biosum_cond_id AND t.rx = e.rx AND
+                                t.rxcycle = e.rxcycle AND e.usechip = 'R' AND t.chip_vol_cf != 0";
                 return strSql;
             }
         }
