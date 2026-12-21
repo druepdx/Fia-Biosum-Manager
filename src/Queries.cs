@@ -4114,6 +4114,51 @@ namespace FIA_Biosum_Manager
                 return strSql;
             }
 
+            public static string RemoveChippingCostsCycle1(string p_strEconByRxCycleWorkTable, string p_strHarvestCostsTable)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} AS e
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa - 
+                                chip_cpa FROM processor_results.{p_strHarvestCostsTable} AS h
+                                WHERE usechip = 'R' AND e.rxcycle = '1' AND
+                                h.rxcycle = '1' AND e.biosum_cond_id = h.biosum_cond_id 
+                                AND e.rx = h.rx";
+                return strSql;
+            }
+
+            public static string RemoveChippingCostsCycle2(string p_strEconByRxCycleWorkTable, string p_strHarvestCostsTable,
+                   string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} AS e 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa - 
+                                (chip_cpa * {p_strOperatingEscalator}) 
+                                FROM processor_results.{p_strHarvestCostsTable} AS h
+                                WHERE usechip = 'R' AND e.rxcycle = '2' AND h.rxcycle = '2'
+                                AND e.biosum_cond_id = h.biosum_cond_id AND e.rx = h.rx";
+                return strSql;
+            }
+            public static string RemoveChippingCostsCycle3(string p_strEconByRxCycleWorkTable, string p_strHarvestCostsTable,
+                   string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} AS e 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa - 
+                                (chip_cpa * {p_strOperatingEscalator}) 
+                                FROM processor_results.{p_strHarvestCostsTable} AS h
+                                WHERE usechip = 'R' AND e.rxcycle = '3' AND h.rxcycle = '3'
+                                AND e.biosum_cond_id = h.biosum_cond_id AND e.rx = h.rx";
+                return strSql;
+            }
+            public static string RemoveChippingCostsCycle4(string p_strEconByRxCycleWorkTable, string p_strHarvestCostsTable,
+                   string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} AS e 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa - 
+                                (chip_cpa * {p_strOperatingEscalator}) 
+                                FROM processor_results.{p_strHarvestCostsTable} AS h
+                                WHERE usechip = 'R' AND e.rxcycle = '4' AND h.rxcycle = '4'
+                                AND e.biosum_cond_id = h.biosum_cond_id AND e.rx = h.rx";
+                return strSql;
+            }
+
             public static string AdjustTreeVolValFromResidueFlag(string p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable,
                 string p_strWoodType, string p_strEconByRxCycleWorkTable)
             {
@@ -4125,6 +4170,7 @@ namespace FIA_Biosum_Manager
                                 AND t.{p_strWoodType}_wood_vol_cf != 0";
                 return strSql;
             }
+
             public static string AdjustTreeVolValChipFromResidueFlag(string p_strTreeVolValBySpeciesDiamGroupsAdjWorkTable,
                 string p_strEconByRxCycleWorkTable)
             {

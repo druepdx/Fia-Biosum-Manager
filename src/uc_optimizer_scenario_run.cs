@@ -7588,6 +7588,8 @@ namespace FIA_Biosum_Manager
                 p_dataMgr.m_strSQL = "ATTACH DATABASE '" + Tables.Reference.DefaultOpCostReferenceDbFile + "' AS opcost_ref";
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
+                p_dataMgr.m_strSQL = "ATTACH DATABASE '" + m_strProcessorResultsPathAndFile + "' AS processor_results";
+
                 /********************************************
                  **delete all records in the table
                  ********************************************/
@@ -7633,6 +7635,29 @@ namespace FIA_Biosum_Manager
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
                 p_dataMgr.m_strSQL = Queries.Optimizer.ZeroChipEconFieldsFromResidueFlag(m_strEconByRxWorkTableName);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.RemoveChippingCostsCycle1(m_strEconByRxWorkTableName, m_strHvstCostsTable);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.RemoveChippingCostsCycle2(m_strEconByRxWorkTableName, m_strHvstCostsTable,
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle2);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.RemoveChippingCostsCycle3(m_strEconByRxWorkTableName, m_strHvstCostsTable,
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle3);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.RemoveChippingCostsCycle4(m_strEconByRxWorkTableName, m_strHvstCostsTable,
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle4);
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
