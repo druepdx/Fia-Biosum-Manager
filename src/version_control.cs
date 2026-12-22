@@ -526,15 +526,18 @@ namespace FIA_Biosum_Manager
                                 oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
 
                                 oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
-                                    " RENAME COLUMN chip_wt_bdt_utilized TO chip_wt_bdt";
-                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
-
-                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
                                     " RENAME COLUMN chip_val_dpa_utilized TO chip_val_dpa";
                                 oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
 
                                 oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
                                     " RENAME COLUMN chip_haul_cost_dpa_utilized TO chip_haul_cost_dpa";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                            }
+
+                            if (oDataMgr.ColumnExist(conn, Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName, "chip_wt_bdt_utilized"))
+                            {
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_wt_bdt_utilized TO chip_wt_bdt";
                                 oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                             }
                         }
